@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>whattokens</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header class="hero">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>whattokens</h1>
+            <p class="tagline">Сколько контекста съест ваша папка</p>
+          </div>
+        </div>
+        <button id="pick" class="primary" type="button">Выбрать папку</button>
+      </header>
+
+      <section id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Перетащите папку сюда">
+        <div class="dropzone-inner">
+          <div class="dropzone-icon" aria-hidden="true"></div>
+          <p class="dropzone-title">Перетащите папку сюда</p>
+          <p class="dropzone-sub">или нажмите «Выбрать папку»</p>
+        </div>
+      </section>
+
+      <section id="result" class="result hidden">
+        <div class="path-row">
+          <span class="label">Путь</span>
+          <code id="path" class="path"></code>
+        </div>
+
+        <div class="summary">
+          <div class="card stat">
+            <span class="stat-label">Файлов</span>
+            <span class="stat-value" id="stat-files">—</span>
+            <span class="stat-sub" id="stat-files-sub"></span>
+          </div>
+          <div class="card stat">
+            <span class="stat-label">Размер</span>
+            <span class="stat-value" id="stat-bytes">—</span>
+            <span class="stat-sub" id="stat-bytes-sub"></span>
+          </div>
+          <div class="card stat">
+            <span class="stat-label">Символов</span>
+            <span class="stat-value" id="stat-chars">—</span>
+            <span class="stat-sub">utf-8</span>
+          </div>
+          <div class="card stat hero-stat">
+            <span class="stat-label">Токенов (общая оценка)</span>
+            <span class="stat-value" id="stat-tokens">—</span>
+            <span class="stat-sub">≈ chars / 4</span>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>По моделям</h2>
+          <span class="note">приблизительные оценки на основе известных коэффициентов</span>
+        </div>
+
+        <div id="models" class="models"></div>
+      </section>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Считаю файлы…</p>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span>v0.1 · оффлайн · ничего никуда не отправляется</span>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
