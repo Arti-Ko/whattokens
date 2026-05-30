@@ -474,3 +474,136 @@ h1 {
     padding: 20px;
   }
 }
+
+/* Update banner */
+.update-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  background: linear-gradient(180deg, var(--bg-elev-2), var(--bg-elev));
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transform: translateY(-100%);
+  transition: transform var(--duration-normal, 300ms) var(--ease);
+}
+
+.update-banner.visible {
+  transform: translateY(0);
+}
+
+.update-banner.hidden {
+  display: none;
+}
+
+.update-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: update-pulse 1.8s var(--ease) infinite;
+}
+
+@keyframes update-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(124, 124, 255, 0.04);
+  }
+}
+
+.update-text {
+  flex: 1 1 auto;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.update-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.update-actions.hidden {
+  display: none;
+}
+
+.update-btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--ease),
+    background 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+
+.update-btn:active {
+  transform: translateY(1px);
+}
+
+.update-btn.primary {
+  background: var(--accent);
+  color: #0b0b10;
+}
+
+.update-btn.primary:hover {
+  background: var(--accent-2);
+}
+
+.update-btn.ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-dim);
+}
+
+.update-btn.ghost:hover {
+  color: var(--text);
+  border-color: var(--text-mute);
+}
+
+.update-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.update-progress {
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.update-progress.hidden {
+  display: none;
+}
+
+.update-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 180ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-banner,
+  .update-dot,
+  .update-progress-fill,
+  .update-btn {
+    transition: none;
+    animation: none;
+  }
+}

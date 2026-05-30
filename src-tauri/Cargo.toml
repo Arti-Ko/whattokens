@@ -20,6 +20,11 @@ serde_json = "1"
 walkdir = "2.5"
 rayon = "1.10"
 
+# Updater + relaunch — desktop only (no Android/iOS targets here, but guard anyway).
+[target."cfg(not(any(target_os = \"android\", target_os = \"ios\")))".dependencies]
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+
 [profile.release]
 panic = "abort"
 codegen-units = 1

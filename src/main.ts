@@ -2,6 +2,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
 import { listen } from '@tauri-apps/api/event';
 import { MODELS, estimateTokens, generalEstimate } from './models';
+import { scheduleUpdateCheck } from './updater';
 
 interface ScanResult {
   path: string;
@@ -167,3 +168,6 @@ listen<{ paths: string[] }>('tauri://drag-drop', (event) => {
     dropzone.classList.remove('drag');
   }),
 );
+
+// Check for app updates shortly after launch.
+scheduleUpdateCheck();

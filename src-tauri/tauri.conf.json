@@ -32,6 +32,7 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "createUpdaterArtifacts": true,
     "category": "DeveloperTool",
     "shortDescription": "Tokens / chars / size for any folder",
     "longDescription": "Whattokens estimates how many tokens, characters and bytes a folder will consume in popular LLM contexts. Fully offline.",
@@ -42,5 +43,13 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ]
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/Arti-Ko/whattokens/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDcxRDY0NkVBMjJFQjJDQjUKUldTMUxPc2k2a2JXY2U3aWdUYUtSbFZzaU5ZMWs1dnkzZWRTSVo2VHFuSzhKOU5pWlFrM0o0blMK"
+    }
   }
 }

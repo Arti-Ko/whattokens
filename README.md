@@ -8,7 +8,7 @@
 
 A tiny native desktop app that scans any directory and tells you how many tokens, characters and bytes it will consume — across every major LLM family. Fully offline.
 
-![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-blue)
+![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![tauri](https://img.shields.io/badge/Tauri-2.x-orange)
 ![rust](https://img.shields.io/badge/Rust-1.77+-red)
@@ -39,10 +39,23 @@ Tokens-per-character ratios are calibrated per tokenizer family from public benc
 
 ## Install
 
-Grab the bundle for your platform from the [Releases](https://github.com/Arti-Ko/whattokens/releases) page once published:
+Grab the bundle for your platform from the [Releases](https://github.com/Arti-Ko/whattokens/releases) page:
 
-- macOS — `.dmg`
+- macOS — `.dmg` (Apple Silicon + Intel)
 - Windows — `.msi` or `.exe`
+- Linux — `.AppImage` or `.deb`
+
+### macOS: unsigned app
+
+The app isn't signed with an Apple Developer ID, so Gatekeeper will warn on first launch. Either right-click the app → **Open** → **Open**, or clear the quarantine flag:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/whattokens.app
+```
+
+### Auto-update
+
+whattokens checks GitHub for new releases on launch. When one is available, a banner appears at the top of the window with **Обновить и перезапустить** — it downloads the signed update, installs it and relaunches. Releases are signed with an updater key; only builds signed by the project key are accepted.
 
 Or build from source (see below).
 
@@ -63,7 +76,7 @@ pnpm app:build    # production bundle in src-tauri/target/release/bundle/
 - **Tauri 2** — native window, ~10 MB binary, no Electron weight
 - **Rust** — recursive directory walk with `walkdir`, parallel file reads with `rayon`
 - **TypeScript + Vite** — frontend, zero framework, vanilla DOM
-- **No telemetry. No network calls. Nothing leaves your machine.**
+- **No telemetry.** Folder scanning runs entirely offline — the only network request is a release check against GitHub on launch (no folder data ever leaves your machine).
 
 ## CLI bonus
 

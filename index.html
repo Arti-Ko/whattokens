@@ -7,6 +7,18 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
+    <div id="update-banner" class="update-banner hidden" role="status" aria-live="polite">
+      <span class="update-dot" aria-hidden="true"></span>
+      <span class="update-text">Доступна новая версия</span>
+      <div class="update-actions">
+        <button id="update-install" class="update-btn primary" type="button">Обновить и перезапустить</button>
+        <button id="update-later" class="update-btn ghost" type="button">Позже</button>
+      </div>
+      <div class="update-progress hidden">
+        <div class="update-progress-fill"></div>
+      </div>
+    </div>
+
     <main id="app">
       <header class="hero">
         <div class="brand">
